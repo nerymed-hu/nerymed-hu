@@ -85,7 +85,8 @@ app.post('/api/contact', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Contact server listening on http://localhost:${PORT}`);
+// Loopback only: Apache proxies /api/contact here, nothing else needs to reach it.
+app.listen(PORT, '127.0.0.1', () => {
+  console.log(`Contact server listening on http://127.0.0.1:${PORT}`);
   console.log(`Test mode: ${process.env.CONTACT_TEST_TO && process.env.CONTACT_TEST_TOKEN ? 'enabled' : 'disabled'}`);
 });
