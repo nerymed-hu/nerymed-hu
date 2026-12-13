@@ -30,6 +30,22 @@
       "description": "Hold TypeScript at 6.x until @typescript-eslint/parser and @astrojs/check allow 7 in their peer ranges",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"
+    },
+    {
+      "description": "Automerge patch/minor dev dependency updates once CI is green. Merging deploys to prod (push to main), so keep this narrow.",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "automerge": true
+    },
+    {
+      "description": "Never automerge the core framework or held packages; review these manually",
+      "matchPackageNames": ["astro", "/^@astrojs\\//", "tailwindcss", "/^@tailwindcss\\//", "typescript"],
+      "automerge": false
+    },
+    {
+      "description": "Never automerge anything in the contact server (sends real mail in production)",
+      "matchFileNames": ["server/**"],
+      "automerge": false
     }
   ]
 }
