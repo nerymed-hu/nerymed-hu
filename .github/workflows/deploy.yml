@@ -26,7 +26,7 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             set -e
-            cd /srv/opt/www/nerymed.hu/nerymed.hu
+            cd /var/www/nerymed.hu/nerymed.hu
             git fetch origin main
             git reset --hard origin/main
             npm ci
